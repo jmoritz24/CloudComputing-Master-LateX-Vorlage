@@ -1,0 +1,119 @@
+\documentclass[twoside=off,toc=chapterentrywithdots,a4paper,fontsize=12pt,listof=totoc,bibliography=totoc]{scrbook}
+\input{00_preamble/german}
+\input{00_preamble/thesis}
+\input{01_data/yourData}
+
+
+\hypersetup{
+    pdftitle={\yourThesisTitle},
+    pdfsubject={\typeOfWork},
+    pdfauthor={\yourNameInclTitle},
+    breaklinks,               % permits line breaks for long links
+    bookmarksnumbered,        % ... and include section numbers
+    linktocpage,              % "make page number, not text, be link on TOC ..."
+    colorlinks,               % yes ...
+    linkcolor=black,          % normal internal links;
+    anchorcolor=black,        % don't make scientific papers too much colourful => "black"
+    citecolor=black,
+    urlcolor=blue,            % quite common
+    pdfstartview={Fit},       % "Fit" fits the page to the window
+    pdfpagemode=UseOutlines,  % open bookmarks in Acrobat
+    plainpages=false          % avoids duplicate page number problem
+}
+
+% important update for glossaries, before document 
+%\makeglossaries % see https://www.overleaf.com/learn/latex/glossaries
+%\loadglsentries{C_BackMatter/defns} 
+
+%\GlsXtrLoadResources[src={C_BackMatter/defns}]
+% adjust indexgroup style:
+\renewcommand{\glstreenamefmt}[1]{#1}
+\renewcommand{\glstreegroupheaderfmt}[1]{\textbf{#1}}
+
+\newcommand{\tabitem}{~~\llap{\textbullet}~~} %bullet points in table
+
+%remove all the things you don't need and add all the things you need. you can also change the order of the elements at your will.
+\begin{document}
+%\makeindex % create an index
+
+\input{A_FrontMatter/titlepage} %Creates the titlepage
+\frontmatter{} % turns off chapter numbering and uses roman numerals for page numbers
+
+\input{thesis_chapters/00_Vorwort.tex}     % adds the acknowledgements
+
+%Inhaltsverzeichnis folgender Block \renewcommand{\contentsname}{Inhalt} \tableofcontents{}
+\renewcommand{\contentsname}{Inhaltsverzeichnis}
+\tableofcontents{}
+
+%Folgender Block fügt eine leere Seite ohne Nummerierung hinzu 
+\newpage
+\pagestyle{plain} % oder plain für normale Nummerierung beibehalten
+\null 
+\newpage
+
+\renewcommand{\figurename}{Abbildung}
+
+%\input{A_FrontMatter/kurzfassung} % adds the "Kurzfassung" in german.
+%\input{A_FrontMatter/abstracts} % adds the abstract
+%\pagebreak
+
+\input{thesis_chapters/00_abstract_de}
+\input{thesis_chapters/00_abstract_en}
+\microtypesetup{protrusion=false}
+
+
+\mainmatter{} % turns on chapter numbering, resets page numbering and uses arabic numerals for page numbers
+\input{thesis_chapters/01_Einleitung/_main.tex}
+\input{thesis_chapters/02_Theoretischer_Hintergrund_und_Stand_der_Forschung/main.tex}
+\input{thesis_chapters/03_Methoden_und_Forschungsdesign/_main.tex}
+\input{thesis_chapters/04_Empirische_Ergebnisse_und_Evaluierung/_main.tex}
+\input{thesis_chapters/05_Diskussion_und_Interpretation/_main.tex}
+\input{thesis_chapters/06_Zusammenfassung/_main.tex}
+
+%\nocite{*} % includes complete bibliography, including entries that remain uncited, RMF
+\printbibliography[heading=bibnumbered, title=\literatureLabel] % bibliography
+
+
+% Use an optional list of tables / figures / algorithms / listings(code).
+
+\renewcommand{\listfigurename}{Abbildungsverzeichnis}
+\listoffigures
+\clearpage
+
+\renewcommand{\listtablename}{Tabellenverzeichnis}
+\listoftables
+\clearpage
+
+%\lstlistoflistings
+%\cleardoublepage{}
+%\listofalgorithms
+%\addcontentsline{toc}{chapter}{List of Algorithms} 
+%\cleardoublepage{}
+%\cleardoublepage{}
+%\microtypesetup{protrusion=true}
+
+%\printglossary[type=\acronymtype]
+%\printglossary
+
+%\printunsrtglossaries
+
+%\printunsrtglossary[type=\acronymtype, style=tab_style, nonumberlist=true, title={Acronyms}]
+%\printunsrtglossary[type=entry, style=tab_style_sym, title={Definitions}]
+
+%\cleardoublepage{}
+%\pagebreak
+
+%add your end matter here
+%\{} % resets chapter numbering, uses letters for chapter numbers and doesn't fiddle with page numbering
+%\backmatter{} %turns off chapter numbering and doesn't fiddle with page numberin
+%\input{C_BackMatter/glossary}
+\input{Formelverzeichnis.tex}
+\input{acronyms}
+\clearpage
+\input{C_BackMatter/Anhang/_main}
+\clearpage
+\input{Tooldokumentation.tex}
+\input{C_BackMatter/Eidesstattliche Erklärung.tex}
+
+%\input{C_BackMatter/Anhang}
+\end{document}
